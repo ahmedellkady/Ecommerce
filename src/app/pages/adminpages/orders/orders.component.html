@@ -1,0 +1,67 @@
+<section class="page-header">
+  <div>
+    <h1>All Orders</h1>
+    <p>Track customer purchases and update status.</p>
+  </div>
+  
+</section>
+
+<article class="admin-card">
+  <div class="admin-card-header">
+    <h3>Orders</h3>
+    <span class="header-chip">Sorted by date</span>
+  </div>
+
+  <div class="status-editor" *ngIf="selectedOrder as order">
+    <span class="status-label">Status</span>
+    <span class="order-id">Order #{{ order._id }}</span>
+    <select [value]="selectedStatus" (change)="onStatusChange($event)">
+      <option *ngFor="let option of statusOptions" [value]="option">
+        {{ option | lowercase | titlecase }}
+      </option>
+    </select>
+    <button class="primary-button" type="button" (click)="applyStatus()">Apply</button>
+    <button class="ghost-button" type="button" (click)="closeStatus()">Cancel</button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer Phone</th>
+          <th>Order Date</th>
+          <th>Total Price</th>
+          <th>Status</th>
+          <th>Address</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of (orders$ | async); trackBy: trackById">
+          <td>{{ order._id }}</td>
+          <td>{{ order.customerPhone }}</td>
+          <td>{{ order.createdAt | date: 'yyyy-MM-dd' }}</td>
+          <td>{{ order.totalAmount | number: '1.0-2' }}</td>
+          <td>
+            <span
+              class="status-chip"
+              [ngClass]="'status-' + (order.status || 'PENDING').toLowerCase()"
+            >
+              {{ (order.status || 'PENDING') | lowercase | titlecase }}
+            </span>
+          </td>
+          <td>{{ order.shippingAddress }}</td>
+          <td class="actions">
+            <button class="icon-button" type="button" (click)="openStatus(order)" aria-label="Edit status">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20h4l10-10-4-4L4 16v4z"></path>
+                <path d="M14 6l4 4"></path>
+              </svg>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</article>
