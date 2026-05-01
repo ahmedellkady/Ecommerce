@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { Observable } from 'rxjs';
-import { AdminDataService } from '../../../core/services/admin-data.service';
+import { BehaviorSubject, Observable, catchError, map, of, switchMap, take } from 'rxjs';
 import { CreateProductPayload, IProduct, ProductVariant } from '../../../core/models/product.types';
+import { AdminSessionService } from '../../../core/services/admin-session.service';
+import { ProductService } from '../../../core/services/product.service';
 
 @Component({
   selector: 'app-products',
@@ -15,12 +16,25 @@ import { CreateProductPayload, IProduct, ProductVariant } from '../../../core/mo
 export class ProductsComponent {
   readonly products$: Observable<IProduct[]>;
   variantError: string | null = null;
+  formError: string | null = null;
+  colorError: string | null = null;
   newProduct = this.createDefaultProduct();
   showForm = false;
   readonly trackById = (_: number, item: { _id: string }) => item._id;
+  private readonly refresh$ = new BehaviorSubject<void>(undefined);
 
-  constructor(private readonly adminData: AdminDataService) {
-    this.products$ = adminData.products$;
+  constructor(
+    private readonly productService: ProductService,
+    private readonly adminSession: AdminSessionService
+  ) {
+    this.products$ = this.refresh$.pipe(
+      switchMap(() =>
+        this.productService.getAll({ page: 1, limit: 50, sort: '-createdAt' }).pipe(
+          map((response) => response.data),
+          catchError(() => of([] as IProduct[]))
+        )
+      )
+    );
   }
 
   openForm() {
@@ -33,6 +47,8 @@ export class ProductsComponent {
 
   addProduct(form: NgForm) {
     this.variantError = null;
+    this.formError = null;
+    this.colorError = null;
 
     if (form.invalid) {
       form.control.markAllAsTouched();
@@ -52,8 +68,13 @@ export class ProductsComponent {
       payload.stock = Number(this.newProduct.stock);
     }
 
-    if (this.newProduct.color.trim()) {
-      payload.color = this.newProduct.color.trim();
+    const colorValue = this.newProduct.color.trim();
+    if (colorValue) {
+      if (!this.isObjectId(colorValue)) {
+        this.colorError = 'Color must be a valid ObjectId (24 hex characters).';
+        return;
+      }
+      payload.color = colorValue;
     }
 
     const rawVariants = this.newProduct.variants.trim();
@@ -68,14 +89,27 @@ export class ProductsComponent {
       }
     }
 
-    this.adminData.addProduct(payload);
-    this.resetForm(form);
+    this.adminSession.authHeader$
+      .pipe(
+        take(1),
+        switchMap((token) => this.productService.create(token, payload))
+      )
+      .subscribe({
+        next: () => {
+          this.refresh$.next();
+          this.resetForm(form);
+        },
+        error: () => {
+          this.formError = 'Failed to add product. Please check the API connection.';
+        }
+      });
   }
 
   resetForm(form: NgForm) {
     this.newProduct = this.createDefaultProduct();
     form.resetForm(this.newProduct);
     this.variantError = null;
+    this.colorError = null;
   }
 
   private parseVariants(raw: string): Omit<ProductVariant, '_id'>[] | null {
@@ -110,5 +144,9 @@ export class ProductsComponent {
       color: '',
       isActive: true
     };
+  }
+
+  private isObjectId(value: string) {
+    return /^[0-9a-fA-F]{24}$/.test(value);
   }
 }

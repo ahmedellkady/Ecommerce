@@ -1,7 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AdminDataService } from '../../../core/services/admin-data.service';
+import { BehaviorSubject, Observable, catchError, map, of, switchMap, take } from 'rxjs';
 import { IOrder, OrderStatus } from '../../../core/models/order.types';
+import { AdminSessionService } from '../../../core/services/admin-session.service';
+import { OrderService } from '../../../core/services/order.service';
 
 @Component({
   selector: 'app-orders',
@@ -11,8 +13,8 @@ import { IOrder, OrderStatus } from '../../../core/models/order.types';
   styleUrl: './orders.component.css'
 })
 export class OrdersComponent {
-  private readonly adminData = inject(AdminDataService);
-  readonly orders$ = inject(AdminDataService).orders$;
+  readonly orders$: Observable<IOrder[]>;
+  private readonly refresh$ = new BehaviorSubject<void>(undefined);
   readonly statusOptions: OrderStatus[] = [
     'PENDING',
     'PROCESSING',
@@ -24,6 +26,20 @@ export class OrdersComponent {
 
   selectedOrder: IOrder | null = null;
   selectedStatus: OrderStatus = 'PENDING';
+
+  constructor(
+    private readonly orderService: OrderService,
+    private readonly adminSession: AdminSessionService
+  ) {
+    this.orders$ = this.refresh$.pipe(
+      switchMap(() => this.adminSession.authHeader$),
+      switchMap((token) =>
+        this.orderService.getAll(token, { page: 1, limit: 50, sort: '-createdAt' })
+      ),
+      map((response) => response.data),
+      catchError(() => of([] as IOrder[]))
+    );
+  }
 
   openStatus(order: IOrder) {
     this.selectedOrder = order;
@@ -43,9 +59,19 @@ export class OrdersComponent {
     if (!this.selectedOrder) {
       return;
     }
+    const orderId = this.selectedOrder._id;
     const nextStatus = this.normalizeStatus(this.selectedStatus);
-    this.adminData.updateOrderStatus(this.selectedOrder._id, nextStatus);
-    this.closeStatus();
+    this.adminSession.authHeader$
+      .pipe(
+        take(1),
+        switchMap((token) => this.orderService.update(token, orderId, { status: nextStatus }))
+      )
+      .subscribe({
+        next: () => {
+          this.refresh$.next();
+          this.closeStatus();
+        }
+      });
   }
 
   private normalizeStatus(status: string): OrderStatus {

@@ -22,7 +22,7 @@ import { IOrder, CreateOrderPayload, UpdateOrderPayload, OrderQueryParams } from
 @Injectable({ providedIn: 'root' })
 export class OrderService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/api/orders';
+  private readonly baseUrl = '/orders';
 
   private authHeaders(token: string): HttpHeaders {
     return new HttpHeaders({ Authorization: token });

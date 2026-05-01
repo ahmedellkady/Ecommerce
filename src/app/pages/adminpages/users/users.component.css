@@ -3,9 +3,45 @@
   gap: 0.5rem;
 }
 
+.inline-status {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.4rem 0 0.8rem;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.status.success {
+  background: rgba(34, 148, 86, 0.16);
+  color: #1f7a3f;
+}
+
+.status.error {
+  background: rgba(192, 54, 44, 0.16);
+  color: #c0362c;
+}
+
+.empty-row {
+  text-align: center;
+  color: var(--ink-600);
+  padding: 1rem 0;
+}
+
 .icon-button.danger {
   color: #c0362c;
   border-color: rgba(192, 54, 44, 0.3);
+}
+
+.icon-button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .role-pill {

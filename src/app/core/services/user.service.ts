@@ -17,7 +17,7 @@ import { IUser, UserQueryParams } from '../models/user.types';
 @Injectable({ providedIn: 'root' })
 export class UserService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/api/users';
+  private readonly baseUrl = '/users';
 
   /** Build Authorization header from a stored token */
   private authHeaders(token: string): HttpHeaders {
