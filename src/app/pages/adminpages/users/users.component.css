@@ -1,0 +1,26 @@
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.icon-button.danger {
+  color: #c0362c;
+  border-color: rgba(192, 54, 44, 0.3);
+}
+
+.role-pill {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.role-admin {
+  background: rgba(14, 129, 124, 0.15);
+  color: #0b7f7a;
+}
+
+.role-user {
+  background: rgba(20, 63, 92, 0.12);
+  color: #1a4b6b;
+}

@@ -1,0 +1,47 @@
+.logout-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.logout-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 18px;
+  background: rgba(12, 66, 97, 0.08);
+  display: grid;
+  place-items: center;
+}
+
+.logout-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: #0b7f7a;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logout-content h1 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+}
+
+.logout-content p {
+  margin: 0 0 1.2rem;
+  color: var(--ink-600);
+}
+
+.logout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .logout-card {
+    grid-template-columns: 1fr;
+  }
+}
