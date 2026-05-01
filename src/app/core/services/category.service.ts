@@ -22,7 +22,7 @@ import { ICategory, CreateCategoryPayload, UpdateCategoryPayload } from '../mode
 @Injectable({ providedIn: 'root' })
 export class CategoryService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/api/categories';
+  private readonly baseUrl = '/categories';
 
   private authHeaders(token: string): HttpHeaders {
     return new HttpHeaders({ Authorization: token });

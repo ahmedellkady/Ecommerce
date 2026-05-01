@@ -18,7 +18,7 @@ import { IProduct, CreateProductPayload, UpdateProductPayload, ProductQueryParam
 @Injectable({ providedIn: 'root' })
 export class ProductService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/api/products';
+  private readonly baseUrl = '/products';
 
   private authHeaders(token: string): HttpHeaders {
     return new HttpHeaders({ Authorization: token });

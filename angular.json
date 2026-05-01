@@ -54,12 +54,16 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
           "configurations": {
             "production": {
               "buildTarget": "eCommerce:build:production"
             },
             "development": {
-              "buildTarget": "eCommerce:build:development"
+              "buildTarget": "eCommerce:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

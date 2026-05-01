@@ -15,7 +15,7 @@ import { AuthData, LoginPayload, RegisterPayload } from '../models/auth.types';
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/api/auth';
+  private readonly baseUrl = '/auth';
 
   /**
    * Register a new user account.

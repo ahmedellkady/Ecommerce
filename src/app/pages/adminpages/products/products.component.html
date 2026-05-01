@@ -96,8 +96,15 @@
     </label>
 
     <label>
-      Color (optional)
-      <input type="text" name="color" [(ngModel)]="newProduct.color" placeholder="color-black" />
+      Color ObjectId (optional)
+      <input
+        type="text"
+        name="color"
+        [(ngModel)]="newProduct.color"
+        placeholder="69e0c41bfeb1541ec4514db0"
+      />
+      <span class="field-help">Leave empty if you do not have a color id.</span>
+      <span class="field-error" *ngIf="colorError">{{ colorError }}</span>
     </label>
 
     <label class="span-2">
@@ -124,6 +131,7 @@
       <button class="ghost-button" type="button" (click)="resetForm(productForm)">Reset</button>
       <button class="ghost-button" type="button" (click)="closeForm()">Close</button>
     </div>
+    <span class="field-error" *ngIf="formError">{{ formError }}</span>
   </form>
 </article>
 
