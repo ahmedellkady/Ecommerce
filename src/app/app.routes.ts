@@ -5,12 +5,19 @@ import { OrdersComponent } from './pages/adminpages/orders/orders.component';
 import { ProductsComponent } from './pages/adminpages/products/products.component';
 import { UsersComponent } from './pages/adminpages/users/users.component';
 import { LogoutComponent } from './pages/adminpages/logout/logout.component';
+import { ProductsPage } from './pages/products-page/products-page';
+import { Layout } from './pages/layout/layout';
+import { Home } from './pages/home/home';
+import { NotFound } from './pages/not-found/not-found';
 
 export const routes: Routes = [
 	{
 		path: '',
-		pathMatch: 'full',
-		redirectTo: 'admin'
+		component: Layout,
+		children: [
+			{ path: '', component: Home },
+			{ path: 'products', component: ProductsPage }
+		]
 	},
 	{
 		path: 'admin',
@@ -23,8 +30,9 @@ export const routes: Routes = [
 			{ path: 'logout', component: LogoutComponent }
 		]
 	},
+
 	{
 		path: '**',
-		redirectTo: 'admin'
+		component: NotFound
 	}
 ];

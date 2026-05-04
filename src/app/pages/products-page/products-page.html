@@ -1,1 +1,18 @@
-<p>products-page works!</p>
+<section id="product1" class="section-p1">
+  <h2>All Products</h2>
+
+  @if (loading()) {
+    <div class="loading-wrap">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      <span>Loading products…</span>
+    </div>
+  } @else if (products.length === 0) {
+    <p class="empty">No products found.</p>
+  } @else {
+    <div class="pro-container">
+      @for (product of products; track product._id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  }
+</section>

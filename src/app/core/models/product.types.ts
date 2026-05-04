@@ -25,6 +25,7 @@ export interface IProduct {
   brand: string;
   description: string;
   price: number;
+  images: string[] ;
   rating: number;       // 0–5, managed by backend
   stock: number;
   category: ICategory | string;   // populated on GET, string ID on write

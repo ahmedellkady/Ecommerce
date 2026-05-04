@@ -1,9 +1,28 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { ProductService } from '../../core/services/product.service';
+import { IProduct } from '../../core/models/product.types';
+import { ProductCardComponent } from './product-card/product-card';
 
 @Component({
   selector: 'app-products-page',
-  imports: [],
+  imports: [ProductCardComponent],
   templateUrl: './products-page.html',
   styleUrl: './products-page.css',
 })
-export class ProductsPage {}
+export class ProductsPage implements OnInit {
+  private productService = inject(ProductService);
+  products: IProduct[] = [];
+  loading = signal<boolean>(true);
+
+  ngOnInit() {
+    this.productService.getAll({ page: 1, limit: 20, sort: '-createdAt' }).subscribe({
+      next: (res) => {
+        this.products = res.data;
+        this.loading.set(false);
+      },
+      error: () => {
+        this.loading.set(false);
+      },
+    });
+  }
+}

@@ -1,0 +1,140 @@
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background-color: #f4f6f8;
+  padding: 48px 80px 24px;
+  border-top: 1px solid #e0e6ea;
+}
+
+footer .col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  min-width: 160px;
+}
+
+.logo-link {
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+
+.logo {
+  font-size: 24px !important;
+  font-family: 'Dancing Script', cursive !important;
+  color: #072763 !important;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+footer h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #072763;
+  padding-bottom: 14px;
+}
+
+footer p {
+  font-size: 13px;
+  color: #465b52;
+  margin: 0 0 6px 0;
+}
+
+footer a {
+  font-size: 13px;
+  text-decoration: none;
+  color: #333;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+
+footer a:hover {
+  color: #072763;
+}
+
+.follow {
+  margin-top: 18px;
+}
+
+.icons i {
+  color: #465b52;
+  font-size: 16px;
+  margin-right: 10px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.icons i:hover {
+  color: #072763;
+}
+
+.store-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: #072763;
+  color: #fff !important;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.store-btn:hover {
+  background: #0a3a8f;
+}
+
+.secure {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 8px !important;
+}
+
+.payment-icons i {
+  font-size: 24px;
+  margin-right: 8px;
+  color: #465b52;
+}
+
+.copyright {
+  width: 100%;
+  text-align: center;
+  border-top: 1px solid #dde4e8;
+  padding-top: 18px;
+  margin-top: 10px;
+}
+
+.copyright p {
+  font-size: 12px;
+  color: #999;
+}
+
+@media (max-width: 768px) {
+  footer {
+    padding: 40px 30px 20px;
+  }
+
+  footer .col {
+    width: 48%;
+  }
+}
+
+@media (max-width: 480px) {
+  footer {
+    padding: 32px 20px 16px;
+  }
+
+  footer .col {
+    width: 100%;
+  }
+}
