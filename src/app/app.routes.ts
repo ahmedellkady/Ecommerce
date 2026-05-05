@@ -5,12 +5,21 @@ import { OrdersComponent } from './pages/adminpages/orders/orders.component';
 import { ProductsComponent } from './pages/adminpages/products/products.component';
 import { UsersComponent } from './pages/adminpages/users/users.component';
 import { LogoutComponent } from './pages/adminpages/logout/logout.component';
+import { AuthPage } from './pages/auth-page/auth-page';
 
 export const routes: Routes = [
 	{
 		path: '',
 		pathMatch: 'full',
-		redirectTo: 'admin'
+		redirectTo: 'login'
+	},
+	{
+		path: 'login',
+		component: AuthPage
+	},
+	{
+		path: 'register',
+		component: AuthPage
 	},
 	{
 		path: 'admin',
@@ -25,6 +34,6 @@ export const routes: Routes = [
 	},
 	{
 		path: '**',
-		redirectTo: 'admin'
+		redirectTo: 'login'
 	}
 ];
