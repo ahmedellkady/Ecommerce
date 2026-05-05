@@ -1,8 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 import { ApiResponse } from '../models/shared.types';
-import { AuthData, LoginPayload, RegisterPayload } from '../models/auth.types';
+import { AuthData, AuthUser, LoginPayload, RegisterPayload, UserRole } from '../models/auth.types';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Auth Service
@@ -16,6 +16,9 @@ import { AuthData, LoginPayload, RegisterPayload } from '../models/auth.types';
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = '/auth';
+  
+  private readonly TOKEN_KEY = 'auth_token';
+  private readonly USER_KEY = 'auth_user';
 
   /**
    * Register a new user account.
@@ -28,6 +31,12 @@ export class AuthService {
     return this.http.post<ApiResponse<AuthData>>(
       `${this.baseUrl}/register`,
       payload
+    ).pipe(
+      tap((response) => {
+        if (response.success && response.data?.token && response.data?.user) {
+          this.saveAuthData(response.data.token, response.data.user);
+        }
+      })
     );
   }
 
@@ -44,6 +53,40 @@ export class AuthService {
     return this.http.post<ApiResponse<AuthData>>(
       `${this.baseUrl}/login`,
       payload
+    ).pipe(
+      tap((response) => {
+        if (response.success && response.data?.token && response.data?.user) {
+          this.saveAuthData(response.data.token, response.data.user);
+        }
+      })
     );
+  }
+
+  private saveAuthData(token: string, user: AuthUser): void {
+    localStorage.setItem(this.TOKEN_KEY, token);
+    localStorage.setItem(this.USER_KEY, JSON.stringify(user));
+  }
+
+  getToken(): string | null {
+    return localStorage.getItem(this.TOKEN_KEY);
+  }
+
+  getCurrentUser(): AuthUser | null {
+    const user = localStorage.getItem(this.USER_KEY);
+    return user ? JSON.parse(user) as AuthUser : null;
+  }
+
+  isLoggedIn(): boolean {
+    return !!this.getToken();
+  }
+
+  hasRole(role: UserRole): boolean {
+    const user = this.getCurrentUser();
+    return user?.role === role;
+  }
+
+  logout(): void {
+    localStorage.removeItem(this.TOKEN_KEY);
+    localStorage.removeItem(this.USER_KEY);
   }
 }
