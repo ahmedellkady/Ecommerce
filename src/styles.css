@@ -1,4 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+@import '@fontsource/dancing-script/600.css';
+@import '@fontsource/dancing-script/700.css';
+@import '@fontsource/playpen-sans/300.css';
+@import '@fontsource/playpen-sans/400.css';
+@import '@fontsource/playpen-sans/600.css';
+@import '@fontsource/playpen-sans/700.css';
 
 :root {
 	--font-display: 'Space Grotesk', sans-serif;
@@ -29,7 +35,7 @@ body {
 	background:
 		radial-gradient(circle at 10% 20%, rgba(12, 66, 97, 0.08), transparent 45%),
 		radial-gradient(circle at top right, rgba(17, 158, 152, 0.12), transparent 50%),
-		#f2f6f8;
+		#fdfffa;
 }
 
 a {

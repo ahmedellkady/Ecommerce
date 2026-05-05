@@ -1,0 +1,57 @@
+<!-- Hero Section -->
+<section id="hero">
+  <h4>Trade-in-offer</h4>
+  <h1>Super value deals<br>On all products</h1>
+  <p>Save more with coupons &amp; up to <b>70% off!</b></p>
+  <a routerLink="/products"><button class="normal">Shop Now</button></a>
+</section>
+
+<!-- Featured Products -->
+<section id="product1" class="section-p1">
+  <h2>Featured Products</h2>
+  <p>Summer Collection — New Modern Design</p>
+
+  @if (loading()) {
+    <div class="loading-wrap">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      <span>Loading products…</span>
+    </div>
+  } @else {
+    <div class="pro-container">
+      @for (product of products; track product._id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  }
+</section>
+
+<!-- Small Banners -->
+<section id="banner3" class="section-m1">
+  <div class="banner-box">
+    <h3>SEASONAL SALE</h3>
+    <h2>Winter Collection</h2>
+    <span>up to 60% off</span>
+  </div>
+  <div class="banner-box banner-box2">
+    <h3>NEW FOOTWEAR COLLECTION</h3>
+    <h2>Spring / Summer 2025</h2>
+    <span>starting at $29</span>
+  </div>
+  <div class="banner-box banner-box3">
+    <h3>T-SHIRTS</h3>
+    <h2>New Arrivals</h2>
+    <span>collection for men</span>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section id="newsletter" class="section-p1 section-m1">
+  <div class="newstext">
+    <h4>Sign Up For Newsletters</h4>
+    <p>Get e-mail updates about our latest shop and <span>special offers</span></p>
+  </div>
+  <div class="form">
+    <input type="email" placeholder="Your email address">
+    <button>Sign Up</button>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+.section-p1 { padding: 40px 80px; }
+
+h2 {
+  font-size: 36px;
+  color: #072763;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.pro-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-top: 20px;
+}
+
+.loading-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 60px 0;
+  color: #465b52;
+  font-size: 15px;
+}
+
+.loading-wrap i { font-size: 22px; color: #072763; }
+
+.empty {
+  text-align: center;
+  padding: 60px 0;
+  color: #888;
+}
+
+@media (max-width: 768px) {
+  .section-p1 { padding: 40px 20px; }
+}
