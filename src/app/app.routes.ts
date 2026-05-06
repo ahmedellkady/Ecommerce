@@ -9,6 +9,7 @@ import { ProductsPage } from './pages/products-page/products-page';
 import { Layout } from './pages/layout/layout';
 import { Home } from './pages/home/home';
 import { NotFound } from './pages/not-found/not-found';
+import { CheckoutPage } from './pages/checkout-page/checkout-page';
 
 export const routes: Routes = [
 	{
@@ -16,7 +17,9 @@ export const routes: Routes = [
 		component: Layout,
 		children: [
 			{ path: '', component: Home },
-			{ path: 'products', component: ProductsPage }
+			{ path: 'products', component: ProductsPage },
+			{ path: 'cart', component: CheckoutPage },
+			{ path: 'checkout', component: CheckoutPage }
 		]
 	},
 	{

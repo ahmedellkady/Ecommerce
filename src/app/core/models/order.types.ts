@@ -52,7 +52,7 @@ export interface CreateOrderPayload {
   /** Optional — if logged-in user is ADMIN placing on behalf of a customer */
   customer?: string;
   orderItems: {
-    product: string;       // product ObjectId
+    productId: string;       // product ObjectId
     quantity: number;
     selectedSize?: string;
   }[];
