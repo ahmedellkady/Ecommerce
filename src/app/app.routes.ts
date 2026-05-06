@@ -6,12 +6,22 @@ import { ProductsComponent } from './pages/adminpages/products/products.componen
 import { UsersComponent } from './pages/adminpages/users/users.component';
 import { LogoutComponent } from './pages/adminpages/logout/logout.component';
 import { AuthPage } from './pages/auth-page/auth-page';
+import { ProductsPage } from './pages/products-page/products-page';
+import { Layout } from './pages/layout/layout';
+import { Home } from './pages/home/home';
+import { NotFound } from './pages/not-found/not-found';
+import { CheckoutPage } from './pages/checkout-page/checkout-page';
 
 export const routes: Routes = [
-	{
+ 	{
 		path: '',
-		pathMatch: 'full',
-		redirectTo: 'login'
+		component: Layout,
+		children: [
+			{ path: '', component: Home },
+			{ path: 'products', component: ProductsPage },
+			{ path: 'cart', component: CheckoutPage },
+			{ path: 'checkout', component: CheckoutPage }
+		]
 	},
 	{
 		path: 'login',
@@ -32,8 +42,9 @@ export const routes: Routes = [
 			{ path: 'logout', component: LogoutComponent }
 		]
 	},
+
 	{
 		path: '**',
-		redirectTo: 'login'
+		component: NotFound
 	}
 ];
