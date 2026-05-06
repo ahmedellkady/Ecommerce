@@ -26,7 +26,7 @@ export interface RegisterPayload {
   password: string;
   name?: string;
   phone?: string;
-  role?: UserRole; // defaults to 'USER' on backend
+  // role?: UserRole; // defaults to 'USER' on backend
 }
 
 /** POST /auth/login — body (either email or username, plus password) */
@@ -40,4 +40,11 @@ export interface LoginPayload {
 export interface AuthData {
   user: AuthUser;
   token: string;
+}
+
+export interface AuthResponse {
+  statusCode: number;
+  success: boolean;
+  message: string;
+  data: AuthData;
 }

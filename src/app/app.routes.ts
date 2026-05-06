@@ -5,6 +5,7 @@ import { OrdersComponent } from './pages/adminpages/orders/orders.component';
 import { ProductsComponent } from './pages/adminpages/products/products.component';
 import { UsersComponent } from './pages/adminpages/users/users.component';
 import { LogoutComponent } from './pages/adminpages/logout/logout.component';
+import { AuthPage } from './pages/auth-page/auth-page';
 import { ProductsPage } from './pages/products-page/products-page';
 import { Layout } from './pages/layout/layout';
 import { Home } from './pages/home/home';
@@ -12,7 +13,7 @@ import { NotFound } from './pages/not-found/not-found';
 import { CheckoutPage } from './pages/checkout-page/checkout-page';
 
 export const routes: Routes = [
-	{
+ 	{
 		path: '',
 		component: Layout,
 		children: [
@@ -21,6 +22,14 @@ export const routes: Routes = [
 			{ path: 'cart', component: CheckoutPage },
 			{ path: 'checkout', component: CheckoutPage }
 		]
+	},
+	{
+		path: 'login',
+		component: AuthPage
+	},
+	{
+		path: 'register',
+		component: AuthPage
 	},
 	{
 		path: 'admin',
