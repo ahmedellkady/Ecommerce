@@ -31,7 +31,7 @@
                         <div class="input-boxes">
 
                             <div class="input-box">
-                                <i class="fas fa-envelope"></i>
+                                <i class="fa-solid fa-envelope"></i>
                                 <input type="email" formControlName="email" placeholder="Enter your email">
                             </div>
 
@@ -47,7 +47,7 @@
                             }
 
                             <div class="input-box">
-                                <i class="fas fa-lock"></i>
+                                <i class="fa-solid fa-lock"></i>
                                 <input type="password" formControlName="password" placeholder="Enter your password">
                             </div>
 
@@ -62,9 +62,9 @@
                             </p>
                             }
 
-                            @if (loginError) {
+                            <!-- @if (loginError) {
                             <p class="error-message">{{ loginError }}</p>
-                            }
+                            } -->
 
                             <div class="button input-box">
                                 <input type="submit" value="Login">
@@ -83,17 +83,17 @@
                 <div class="signup-form">
                     <div class="title">Signup</div>
 
-                    @if (registerMessage) {
+                    <!-- @if (registerMessage) {
                     <p class="error-message" [class.success-message]="registerSuccess">
                         {{ registerMessage }}
                     </p>
-                    }
+                    } -->
 
                     <form [formGroup]="registerForm" (ngSubmit)="onRegister()" novalidate>
                         <div class="input-boxes">
 
                             <div class="input-box">
-                                <i class="fas fa-user"></i>
+                                <i class="fa-solid fa-user"></i>
                                 <input type="text" formControlName="username" placeholder="Enter your username">
                             </div>
 
@@ -102,7 +102,7 @@
                             }
 
                             <div class="input-box">
-                                <i class="fas fa-user"></i>
+                                <i class="fa-solid fa-user"></i>
                                 <input type="text" formControlName="name" placeholder="Enter your name">
                             </div>
 
@@ -111,7 +111,7 @@
                             }
 
                             <div class="input-box">
-                                <i class="fas fa-envelope"></i>
+                                <i class="fa-solid fa-envelope"></i>
                                 <input type="email" formControlName="email" placeholder="Enter your email">
                             </div>
 
@@ -129,7 +129,7 @@
                             }
 
                             <div class="input-box">
-                                <i class="fas fa-lock"></i>
+                                <i class="fa-solid fa-lock"></i>
                                 <input type="password" formControlName="password" placeholder="Enter your password">
                             </div>
 

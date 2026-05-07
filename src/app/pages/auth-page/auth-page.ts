@@ -8,6 +8,7 @@ import {
 import { Router } from '@angular/router';
 
 import { AuthService } from '../../core/services/auth.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     selector: 'app-auth-page',
@@ -60,7 +61,8 @@ export class AuthPage {
 
     constructor(
         private authService: AuthService,
-        private router: Router
+        private router: Router,
+        private toastr: ToastrService
     ) { }
 
     get loginEmail() {
@@ -97,6 +99,7 @@ export class AuthPage {
 
         if (this.loginForm.invalid) {
             this.loginForm.markAllAsTouched();
+            this.toastr.warning('Please fill in all the required fields.','Validation Error');
             return;
         }
 
@@ -107,6 +110,7 @@ export class AuthPage {
             password: formValue.password!
         }).subscribe({
             next: (response) => {
+                this.toastr.success('Logged in successfully.', 'Success');
                 const user = response.data?.user;
                 if (user?.role === 'ADMIN') {
                     this.router.navigate(['/admin'], { replaceUrl: true });
@@ -116,6 +120,7 @@ export class AuthPage {
             },
             error: (error) => {
                 this.loginError = error.error?.message || 'Invalid email or password.';
+                this.toastr.error(this.loginError, 'Login Failed');
             }
         });
     }
@@ -127,6 +132,7 @@ export class AuthPage {
 
         if (this.registerForm.invalid) {
             this.registerForm.markAllAsTouched();
+            this.toastr.warning('Please fill in all the required fields.', 'Validation Error');
             return;
         }
 
@@ -144,6 +150,10 @@ export class AuthPage {
 
                 this.registerSuccess = true;
                 this.registerMessage = response.message || 'Account created successfully.';
+                this.toastr.success(this.registerMessage, 'Success');
+
+                this.registerForm.reset();
+                this.registerSubmitted = false;
 
                 this.router.navigate(['/admin']);
             },
@@ -152,6 +162,7 @@ export class AuthPage {
 
                 this.registerSuccess = false;
                 this.registerMessage = error.error?.message || 'Registration failed.';
+                this.toastr.error(this.registerMessage, 'Registration Failed');
             }
         });
     }
