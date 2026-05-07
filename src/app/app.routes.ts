@@ -11,6 +11,8 @@ import { Layout } from './pages/layout/layout';
 import { Home } from './pages/home/home';
 import { NotFound } from './pages/not-found/not-found';
 import { CheckoutPage } from './pages/checkout-page/checkout-page';
+import { authGuard } from './core/guards/auth.guard';
+import { roleGuard } from './core/guards/role.guard';
 
 export const routes: Routes = [
  	{
@@ -19,8 +21,8 @@ export const routes: Routes = [
 		children: [
 			{ path: '', component: Home },
 			{ path: 'products', component: ProductsPage },
-			{ path: 'cart', component: CheckoutPage },
-			{ path: 'checkout', component: CheckoutPage }
+			{ path: 'cart', canActivate: [authGuard], component: CheckoutPage },	
+			{ path: 'checkout', canActivate: [authGuard], component: CheckoutPage }
 		]
 	},
 	{
@@ -34,6 +36,8 @@ export const routes: Routes = [
 	{
 		path: 'admin',
 		component: AdminDashboardComponent,
+		canActivate: [authGuard, roleGuard],
+		data: { role: 'ADMIN' },
 		children: [
 			{ path: '', component: DashboardHomeComponent },
 			{ path: 'products', component: ProductsComponent },

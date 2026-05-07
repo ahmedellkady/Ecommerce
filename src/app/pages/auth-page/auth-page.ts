@@ -107,7 +107,7 @@ export class AuthPage {
             password: formValue.password!
         }).subscribe({
             next: () => {
-                this.router.navigate(['/admin']);
+                this.router.navigate(['/admin'], { replaceUrl: true });
             },
             error: (error) => {
                 this.loginError = error.error?.message || 'Invalid email or password.';

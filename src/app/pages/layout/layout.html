@@ -12,7 +12,26 @@
     <li><a routerLink="/contact" routerLinkActive="active" (click)="closeNav()">Contact</a></li>
     <li><a routerLink="/about" routerLinkActive="active" (click)="closeNav()">About</a></li>
     <li><b><a routerLink="/sale" class="sale" (click)="closeNav()">Sale</a></b></li>
-    <li><a routerLink="/login" aria-label="Login"><i class="fa-solid fa-user"></i></a></li>
+    <li>
+      <a routerLink="/profile" aria-label="Profile" (click)="closeNav()">
+        <i class="fa-solid fa-user"></i>
+      </a>
+    </li>
+    @if(!isLoggedIn) {
+      <li>
+        <a routerLink="/login" aria-label="Login" (click)="closeNav()">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          Login
+        </a>
+      </li>
+    }
+    @if(isLoggedIn) {
+      <li>
+        <a href="#" aria-label="Logout" (click)="logout($event)">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </a>
+      </li>
+    }
     <li><a routerLink="/cart" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i></a></li>
   </ul>
 
