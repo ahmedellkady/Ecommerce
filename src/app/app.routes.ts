@@ -12,6 +12,7 @@ import { Home } from './pages/home/home';
 import { NotFound } from './pages/not-found/not-found';
 import { CheckoutPage } from './pages/checkout-page/checkout-page';
 import { ProductDetails } from './pages/product-details/product-details';
+import { ProfilePage } from './pages/profile-page/profile-page';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
 
@@ -24,7 +25,8 @@ export const routes: Routes = [
 			{ path: 'products', component: ProductsPage },
 			{ path: 'products/:id', component: ProductDetails },
 			{ path: 'cart', canActivate: [authGuard], component: CheckoutPage },	
-			{ path: 'checkout', canActivate: [authGuard], component: CheckoutPage }
+			{ path: 'checkout', canActivate: [authGuard], component: CheckoutPage },
+			{ path: 'profile', canActivate: [authGuard], component: ProfilePage }
 		]
 	},
 	{
