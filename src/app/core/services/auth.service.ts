@@ -4,14 +4,6 @@ import { Observable, tap } from 'rxjs';
 import { ApiResponse } from '../models/shared.types';
 import { AuthData, AuthUser, LoginPayload, RegisterPayload, UserRole } from '../models/auth.types';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Auth Service
-//
-//  Route          Method   Token required?
-//  /auth/register  POST    NO  — public endpoint
-//  /auth/login     POST    NO  — public endpoint
-// ─────────────────────────────────────────────────────────────────────────────
-
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
@@ -20,13 +12,6 @@ export class AuthService {
   private readonly TOKEN_KEY = 'auth_token';
   private readonly USER_KEY = 'auth_user';
 
-  /**
-   * Register a new user account.
-   * PUBLIC — no Authorization header needed.
-   *
-   * @param payload { username, email, password, name?, phone?, role? }
-   * @returns ApiResponse containing { user, token }
-   */
   register(payload: RegisterPayload): Observable<ApiResponse<AuthData>> {
     return this.http.post<ApiResponse<AuthData>>(
       `${this.baseUrl}/register`,
@@ -40,15 +25,6 @@ export class AuthService {
     );
   }
 
-  /**
-   * Login with email or username + password.
-   * PUBLIC — no Authorization header needed.
-   *
-   * Backend accepts either { email, password } or { username, password }.
-   *
-   * @param payload { email?, username?, password }
-   * @returns ApiResponse containing { user, token }
-   */
   login(payload: LoginPayload): Observable<ApiResponse<AuthData>> {
     return this.http.post<ApiResponse<AuthData>>(
       `${this.baseUrl}/login`,

@@ -61,6 +61,74 @@
   margin-top: 0.4rem;
 }
 
+/* Image URLs section */
+.images-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.images-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.images-header label {
+  font-size: 0.9rem;
+  color: var(--ink-900);
+  margin: 0;
+}
+
+.add-image-btn {
+  font-size: 0.8rem;
+  padding: 0.3rem 0.7rem;
+  white-space: nowrap;
+}
+
+.image-url-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.image-url-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.image-url-input {
+  flex: 1;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 0.6rem 0.7rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  background: #ffffff;
+}
+
+.remove-image-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #e8c4c0;
+  background: #fdf0ef;
+  color: #c0362c;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.remove-image-btn:hover {
+  background: #f9d9d6;
+}
+
 @media (max-width: 900px) {
   .form-grid {
     grid-template-columns: 1fr;

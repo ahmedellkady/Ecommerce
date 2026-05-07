@@ -7,5 +7,4 @@ export const ADMIN_DEV_CREDENTIALS = {
   password: '123456'
 };
 
-// Some backends expect a raw JWT string, not "Bearer <token>".
 export const ADMIN_USE_BEARER = false;
