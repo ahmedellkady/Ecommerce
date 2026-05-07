@@ -1,0 +1,95 @@
+<div class="auth-page">
+  <div class="product-card" style="max-width: 850px">
+    <div id="title">My Profile</div>
+
+    @if (user(); as u) {
+      <div class="profile-info">
+        <div class="info-row">
+          <i class="fas fa-user"></i>
+          <div>
+            <p class="label">Name</p>
+            <p class="value">{{ u.name }}</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <p class="label">Email</p>
+            <p class="value">{{ u.email }}</p>
+          </div>
+        </div>
+        @if (u.phone) {
+          <div class="info-row">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <p class="label">Phone</p>
+              <p class="value">{{ u.phone }}</p>
+            </div>
+          </div>
+        }
+        <div class="button" style="max-width: 200px; margin-top: 15px">
+          <div class="button-layer"></div>
+          <button type="button" (click)="logout()">Logout</button>
+        </div>
+      </div>
+    }
+
+    <div id="title" style="margin-top: 40px">My Orders</div>
+
+    <div class="nn" style="max-height: 400px">
+      @if (loadingOrders()) {
+        <p style="padding: 15px">Loading your orders...</p>
+      } @else if (orders().length === 0) {
+        <p style="padding: 15px">You haven't placed any orders yet.</p>
+      } @else {
+        @for (order of orders(); track order._id) {
+          <div class="proo" style="display: block; margin-bottom: 20px">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                border-bottom: 1px solid #eee;
+                padding-bottom: 10px;
+                margin-bottom: 10px;
+              "
+            >
+              <div>
+                <span style="font-weight: bold; color: #072763"
+                  >Order #{{ order._id | slice: -6 | uppercase }}</span
+                >
+                <span style="display: block; font-size: 12px; color: #666">{{
+                  order.createdAt | date: 'medium'
+                }}</span>
+              </div>
+              <div style="text-align: right">
+                <span [class]="'status-badge ' + order.status.toLowerCase()">{{
+                  order.status
+                }}</span>
+                <span style="display: block; font-weight: bold; margin-top: 5px; color: #333"
+                  >${{ order.totalAmount | number: '1.2-2' }}</span
+                >
+              </div>
+            </div>
+
+            <div class="order-items">
+              @for (item of order.items; track item._id) {
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 14px;
+                    margin-bottom: 5px;
+                    padding: 5px 0;
+                  "
+                >
+                  <span style="color: #444">{{ item.quantity }}x {{ item.productTitle }}</span>
+                  <span style="font-weight: 500">${{ item.lineTotal | number: '1.2-2' }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </div>
+</div>

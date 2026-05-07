@@ -3,7 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ProductService } from '../../core/services/product.service';
 import { OrderService } from '../../core/services/order.service';
-import { AdminSessionService } from '../../core/services/admin-session.service';
+import { AuthService } from '../../core/services/auth.service';
 import { IProduct } from '../../core/models/product.types';
 import { firstValueFrom } from 'rxjs';
 import { CommonModule } from '@angular/common';
@@ -28,7 +28,7 @@ interface CheckoutItem {
 export class CheckoutPage implements OnInit {
   private productService = inject(ProductService);
   private orderService = inject(OrderService);
-  private adminSession = inject(AdminSessionService);
+  private authService = inject(AuthService);
   private fb = inject(FormBuilder);
   private router = inject(Router);
 
@@ -48,7 +48,19 @@ export class CheckoutPage implements OnInit {
   });
 
   async ngOnInit() {
+    this.prefillUserData();
     await this.loadCart();
+  }
+
+  prefillUserData() {
+    const user = this.authService.getCurrentUser();
+    if (user) {
+      this.checkoutForm.patchValue({
+        customerName: user.name || user.username,
+        customerEmail: user.email,
+        customerPhone: user.phone || ''
+      });
+    }
   }
 
   async loadCart() {
@@ -86,9 +98,11 @@ export class CheckoutPage implements OnInit {
 
     this.loading.set(true);
     try {
-      const token = await firstValueFrom(this.adminSession.authHeader$);
+      const token = this.authService.getToken();
+      if (!token) throw new Error('Not logged in');
       const val = this.checkoutForm.value;
-      const payload = {
+      const user = this.authService.getCurrentUser();
+      const payload: any = {
         orderItems: this.checkoutItems().map(ci => ({
           productId: ci.product._id!,
           quantity: ci.quantity
@@ -99,6 +113,10 @@ export class CheckoutPage implements OnInit {
         customerEmail: val.customerEmail!,
         customerPhone: val.customerPhone!
       };
+      
+      if (user && user._id) {
+        payload.customer = user._id;
+      }
 
       await firstValueFrom(this.orderService.create(token, payload));
       localStorage.removeItem('cart');
