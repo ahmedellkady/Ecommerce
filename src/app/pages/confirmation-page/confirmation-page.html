@@ -1,0 +1,30 @@
+<section class="confirmation-page">
+    <div class="confirmation-card">
+        <h2>Order Confirmation</h2>
+
+        @if (loading()) {
+        <p>Verifying payment...</p>
+        }
+
+        @if (errorMessage()) {
+        <p class="error">{{ errorMessage() }}</p>
+        }
+
+        @if (order()) {
+        <p class="success">Payment verified and order created successfully.</p>
+
+        <div class="order-details">
+            <p><strong>Order ID:</strong> {{ order()._id }}</p>
+            <p><strong>Total:</strong> {{ order().totalAmount }} EGP</p>
+            <p><strong>Payment Method:</strong> {{ order().paymentMethod }}</p>
+            <p><strong>Status:</strong> {{ order().status }}</p>
+            <p><strong>Customer:</strong> {{ order().customerName }}</p>
+            <p><strong>Email:</strong> {{ order().customerEmail }}</p>
+            <p><strong>Phone:</strong> {{ order().customerPhone }}</p>
+            <p><strong>Address:</strong> {{ order().shippingAddress }}</p>
+        </div>
+
+        <a routerLink="/" class="home-link">Back to Home</a>
+        }
+    </div>
+</section>
