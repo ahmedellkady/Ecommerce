@@ -38,6 +38,11 @@ export const routes: Routes = [
 		component: AuthPage
 	},
 	{
+		path: 'confirmation',
+		loadComponent: () => 
+			import('./pages/confirmation-page/confirmation-page').then(m => m.ConfirmationPage)
+	},
+	{
 		path: 'admin',
 		component: AdminDashboardComponent,
 		canActivate: [authGuard, roleGuard],

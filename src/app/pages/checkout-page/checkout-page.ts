@@ -7,6 +7,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { IProduct } from '../../core/models/product.types';
 import { firstValueFrom } from 'rxjs';
 import { CommonModule } from '@angular/common';
+import { PaymentService } from '../../core/services/payment.service';
 
 interface CartItem {
   productId: string;
@@ -29,6 +30,7 @@ export class CheckoutPage implements OnInit {
   private productService = inject(ProductService);
   private orderService = inject(OrderService);
   private authService = inject(AuthService);
+  private paymentService = inject(PaymentService);
   private fb = inject(FormBuilder);
   private router = inject(Router);
 
@@ -107,7 +109,7 @@ export class CheckoutPage implements OnInit {
           productId: ci.product._id!,
           quantity: ci.quantity
         })),
-        paymentMethod: (val.paymentMethod === 'VISA' ? 'CARD' : 'CASH') as any,
+        paymentMethod: val.paymentMethod as 'CARD' | 'CASH',
         shippingAddress: val.address! + (val.additionalInfo ? ' - ' + val.additionalInfo : ''),
         customerName: val.customerName!,
         customerEmail: val.customerEmail!,
@@ -116,6 +118,15 @@ export class CheckoutPage implements OnInit {
       
       if (user && user._id) {
         payload.customer = user._id;
+      }
+
+      if (payload.paymentMethod === 'CARD') {
+        const response: any = await firstValueFrom(
+          this.paymentService.createCheckoutSession(payload)
+        );
+
+        window.location.href = response.data.url;
+        return;
       }
 
       await firstValueFrom(this.orderService.create(token, payload));
