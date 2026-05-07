@@ -1,0 +1,136 @@
+
+<div class="pd-banner">
+  <img src="/assets/img/b1.jpg" alt="Shop banner" />
+  <div class="pd-banner-overlay">
+    <h1 class="pd-banner-title">#stayhome</h1>
+    <p class="pd-banner-sub">Save more with coupons &amp; up to 70% off!</p>
+  </div>
+</div>
+
+
+@if (loading()) {
+  <div class="pd-loading">
+    <i class="fa-solid fa-spinner fa-spin"></i>
+    <span>Loading product…</span>
+  </div>
+} @else if (error()) {
+  <div class="pd-error">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <span>{{ error() }}</span>
+  </div>
+} @else {
+  <section class="pd-section section-p1">
+
+    <div class="pd-info">
+      <span class="pd-brand">{{ product()?.brand }}</span>
+      <h2 class="pd-title">{{ product()?.title }}</h2>
+
+      <div class="pd-stars">
+        @for (filled of stars; track $index) {
+          <i [class]="filled ? 'fa-solid fa-star' : 'fa-regular fa-star'"></i>
+        }
+        <span class="pd-rating">({{ product()?.rating }})</span>
+      </div>
+
+      <div class="pd-price">${{ product()?.price }}</div>
+
+      <p class="pd-category">
+        Category: <strong>{{ categoryName }}</strong>
+      </p>
+
+
+      @if (variants.length > 0) {
+        <div class="pd-field">
+          <label for="pd-size">Size</label>
+          <select id="pd-size" [(ngModel)]="selectedSize">
+            @for (v of variants; track v._id) {
+              <option [value]="v.size" [disabled]="v.stock === 0">
+                {{ v.size }}{{ v.stock === 0 ? ' (out of stock)' : '' }}
+              </option>
+            }
+          </select>
+        </div>
+      }
+
+      @if (countInCart > 0) {
+        <div class="pd-cart-controls">
+          <button class="pd-icon-btn pd-remove-btn" (click)="removeFromCart()" aria-label="Remove from cart">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <button class="pd-icon-btn" (click)="decreaseQty()" aria-label="Decrease">
+            <i class="fa-solid fa-minus"></i>
+          </button>
+          <span class="pd-cart-qty">{{ countInCart }}</span>
+          <button class="pd-icon-btn" (click)="increaseQty()" aria-label="Increase">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      } @else {
+        <div class="pd-add-row">
+          <div class="pd-qty-wrap">
+            <button class="pd-qty-btn" (click)="qty.set(qty() > 1 ? qty() - 1 : 1)">−</button>
+            <input class="pd-qty-input" type="number" [ngModel]="qty()" (ngModelChange)="qty.set($event > 0 ? $event : 1)" min="1" />
+            <button class="pd-qty-btn" (click)="qty.set(qty() + 1)">+</button>
+          </div>
+          <button class="pd-add-btn" (click)="addToCart()">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Add To Cart
+          </button>
+        </div>
+      }
+
+      @if (product()?.stock != null) {
+        <p class="pd-stock">
+          <i class="fa-solid fa-box"></i>
+          {{ product()!.stock > 0 ? product()!.stock + ' items in stock' : 'Out of stock' }}
+        </p>
+      }
+      <section class="pd-description section-p1">
+        <h4>Product Details</h4>
+        <p>{{ product()?.description }}</p>
+      </section>
+    </div>
+
+    <div class="pd-gallery">
+      <div class="pd-main-img-wrap">
+        @if (images.length > 1) {
+          <button class="pd-arrow pd-arrow-left" (click)="prevSlide()" aria-label="Previous image">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+        }
+        <img class="pd-main-img" [src]="currentImage" [alt]="product()?.title" />
+        @if (images.length > 1) {
+          <button class="pd-arrow pd-arrow-right" (click)="nextSlide()" aria-label="Next image">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        }
+      </div>
+
+      @if (images.length > 1) {
+        <div class="pd-thumbs">
+          @for (img of images; track $index) {
+            <img
+              class="pd-thumb"
+              [class.active]="slideIndex() === $index"
+              [src]="img"
+              [alt]="'Image ' + ($index + 1)"
+              (click)="goToSlide($index)"
+            />
+          }
+        </div>
+        <div class="pd-dots">
+          @for (img of images; track $index) {
+            <span
+              class="pd-dot"
+              [class.active]="slideIndex() === $index"
+              (click)="goToSlide($index)"
+            ></span>
+          }
+        </div>
+      }
+    </div>
+
+  </section>
+
+
+}

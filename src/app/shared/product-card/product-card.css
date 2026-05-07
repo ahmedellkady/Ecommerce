@@ -1,12 +1,14 @@
+:host {
+  display: block;
+}
+
 .pro {
-  width: 22%;
-  min-width: 240px;
+  width: 100%;
   padding: 10px 12px;
   border: 1px solid #cce7d0;
   border-radius: 25px;
   cursor: pointer;
   box-shadow: 20px 20px 30px rgba(0, 0, 0, 0.02);
-  margin: 15px 7px;
   transition: 0.3s ease;
   background: #fff;
 }
@@ -92,5 +94,61 @@
 .cart-btn:hover {
   background: #072763;
   border-color: #072763;
+  color: #fff;
+}
+
+.cart-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.qty-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(7, 39, 99, 0.25);
+  background: rgba(7, 39, 99, 0.05);
+  color: #072763;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.qty-btn:hover {
+  background: #072763;
+  border-color: #072763;
+  color: #fff;
+}
+
+.qty {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 800;
+  color: #072763;
+  font-size: 12px;
+}
+
+.remove-icon-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  background: rgba(220, 38, 38, 0.08);
+  color: rgb(185, 28, 28);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.remove-icon-btn:hover {
+  background: rgb(185, 28, 28);
+  border-color: rgb(185, 28, 28);
   color: #fff;
 }

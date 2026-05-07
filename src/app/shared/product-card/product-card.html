@@ -1,0 +1,35 @@
+<div class="pro">
+  <img [src]="imageUrl" [alt]="product.title" (click)="goToDetails()" style="cursor:pointer">
+  <div class="des">
+    <span>{{ categoryName }}</span>
+    <h5 (click)="goToDetails()" style="cursor:pointer">{{ product.title }}</h5>
+    <div class="star">
+      @for (filled of stars; track $index) {
+        <i [class]="filled ? 'fa-solid fa-star' : 'fa-regular fa-star'"></i>
+      }
+    </div>
+    <div class="row">
+      <h4>${{ product.price }}</h4>
+
+      @if (countInCart > 0) {
+        <div class="cart-controls" role="group" aria-label="Cart quantity controls">
+          <button type="button" class="remove-icon-btn" (click)="removeFromCart()" aria-label="Remove from cart">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <button type="button" class="qty-btn" (click)="decreaseQty()" aria-label="Decrease quantity">
+            <i class="fa-solid fa-minus"></i>
+          </button>
+          <span class="qty" aria-label="Quantity in cart">{{ countInCart }}</span>
+          <button type="button" class="qty-btn" (click)="increaseQty()" aria-label="Increase quantity">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      } @else {
+        <button type="button" class="cart-btn" (click)="addToCart()">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span>Add</span>
+        </button>
+      }
+    </div>
+  </div>
+</div>

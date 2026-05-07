@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ProductService } from '../../core/services/product.service';
 import { IProduct } from '../../core/models/product.types';
-import { ProductCardComponent } from './product-card/product-card';
+import { ProductCardComponent } from '../../shared/product-card/product-card';
 
 @Component({
   selector: 'app-products-page',
