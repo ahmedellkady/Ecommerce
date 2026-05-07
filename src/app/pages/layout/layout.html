@@ -7,11 +7,7 @@
     <a href="#" id="close" (click)="toggleNav($event)"><i class="fa-solid fa-square-xmark"></i></a>
     <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeNav()">Home</a></li>
     <li><a routerLink="/products" routerLinkActive="active" (click)="closeNav()">Shop</a></li>
-    <li><a routerLink="/accessories" routerLinkActive="active" (click)="closeNav()">Accessories</a></li>
-    <li><a routerLink="/blog" routerLinkActive="active" (click)="closeNav()">Blog</a></li>
-    <li><a routerLink="/contact" routerLinkActive="active" (click)="closeNav()">Contact</a></li>
-    <li><a routerLink="/about" routerLinkActive="active" (click)="closeNav()">About</a></li>
-    <li><b><a routerLink="/sale" class="sale" (click)="closeNav()">Sale</a></b></li>
+    <li><b><a routerLink="/sales" routerLinkActive="active" class="sale" (click)="closeNav()">Sale</a></b></li>
     <li>
       <a routerLink="/profile" aria-label="Profile" (click)="closeNav()">
         <i class="fa-solid fa-user"></i>
