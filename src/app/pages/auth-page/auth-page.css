@@ -2,10 +2,10 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Playpen Sans', cursive;
 }
 
 .auth-page {
+    font-family: 'Playpen Sans', cursive;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -175,6 +175,7 @@
 
 .form-content .input-box i {
     position: absolute;
+    left: 0;
     color: #072763;
     font-size: 17px;
 }
@@ -235,23 +236,56 @@
 
 /* Angular validation messages */
 .error-message {
-    color: red;
-    margin-top: 5px;
-    padding: 5px;
-    background-color: #ffe6e6;
-    border: 1px solid #ff9999;
-    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #fff;
+    background: #b42318;
+    border: 1px solid #b42318;
+    border-left: 4px solid #e03131;
+
+    padding: 9px 12px;
+    margin-top: 6px;
+    margin-bottom: 8px;
+
+    border-radius: 10px;
     font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    box-shadow: 0 6px 14px rgba(224, 49, 49, 0.12);
+    animation: errorSlideIn 0.25s ease;
 }
 
-.success-message {
-    color: #1f7a1f;
-    background-color: #e6ffe6;
-    border: 1px solid #80cc80;
-    border-radius: 5px;
-    padding: 8px;
-    font-size: 13px;
-    margin-top: 10px;
+.error-message::before {
+    content: "!";
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+    background: #e03131;
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@keyframes errorSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Mobile */
