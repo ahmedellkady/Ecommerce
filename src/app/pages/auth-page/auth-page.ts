@@ -5,14 +5,14 @@ import {
     ReactiveFormsModule,
     Validators
 } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 
 import { AuthService } from '../../core/services/auth.service';
 
 @Component({
     selector: 'app-auth-page',
     standalone: true,
-    imports: [ReactiveFormsModule, RouterLink],
+    imports: [ReactiveFormsModule],
     templateUrl: './auth-page.html',
     styleUrl: './auth-page.css'
 })

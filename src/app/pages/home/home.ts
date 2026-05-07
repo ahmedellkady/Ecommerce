@@ -2,7 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProductService } from '../../core/services/product.service';
 import { IProduct } from '../../core/models/product.types';
-import { ProductCardComponent } from '../products-page/product-card/product-card';
+import { ProductCardComponent } from '../../shared/product-card/product-card';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({

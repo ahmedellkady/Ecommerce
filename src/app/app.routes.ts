@@ -11,6 +11,7 @@ import { Layout } from './pages/layout/layout';
 import { Home } from './pages/home/home';
 import { NotFound } from './pages/not-found/not-found';
 import { CheckoutPage } from './pages/checkout-page/checkout-page';
+import { ProductDetails } from './pages/product-details/product-details';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
 
@@ -21,6 +22,7 @@ export const routes: Routes = [
 		children: [
 			{ path: '', component: Home },
 			{ path: 'products', component: ProductsPage },
+			{ path: 'products/:id', component: ProductDetails },
 			{ path: 'cart', canActivate: [authGuard], component: CheckoutPage },	
 			{ path: 'checkout', canActivate: [authGuard], component: CheckoutPage }
 		]
