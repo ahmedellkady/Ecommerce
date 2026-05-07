@@ -18,6 +18,7 @@ export class ProductsComponent {
   variantError: string | null = null;
   formError: string | null = null;
   colorError: string | null = null;
+  imageError: string | null = null;
   newProduct = this.createDefaultProduct();
   showForm = false;
   readonly trackById = (_: number, item: { _id: string }) => item._id;
@@ -45,10 +46,26 @@ export class ProductsComponent {
     this.showForm = false;
   }
 
+  /** Add a new empty image URL input */
+  addImageUrl() {
+    this.newProduct.images.push('');
+  }
+
+  /** Remove an image URL input by index */
+  removeImageUrl(index: number) {
+    this.newProduct.images.splice(index, 1);
+  }
+
+  /** Track image inputs by index */
+  trackByIndex(index: number) {
+    return index;
+  }
+
   addProduct(form: NgForm) {
     this.variantError = null;
     this.formError = null;
     this.colorError = null;
+    this.imageError = null;
 
     if (form.invalid) {
       form.control.markAllAsTouched();
@@ -63,6 +80,14 @@ export class ProductsComponent {
       category: this.newProduct.category.trim(),
       isActive: this.newProduct.isActive
     };
+
+    // Collect non-empty image URLs
+    const imageUrls = this.newProduct.images
+      .map((url) => url.trim())
+      .filter((url) => url.length > 0);
+    if (imageUrls.length > 0) {
+      payload.images = imageUrls;
+    }
 
     if (this.newProduct.stock !== null && this.newProduct.stock !== undefined) {
       payload.stock = Number(this.newProduct.stock);
@@ -110,6 +135,7 @@ export class ProductsComponent {
     form.resetForm(this.newProduct);
     this.variantError = null;
     this.colorError = null;
+    this.imageError = null;
   }
 
   private parseVariants(raw: string): Omit<ProductVariant, '_id'>[] | null {
@@ -142,6 +168,7 @@ export class ProductsComponent {
       stock: null as number | null,
       variants: '',
       color: '',
+      images: [] as string[],
       isActive: true
     };
   }

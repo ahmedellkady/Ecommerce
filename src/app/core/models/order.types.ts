@@ -1,27 +1,12 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// Order models — matches Order.js model + orderRoutes.js
-//
-// POST   /orders/                   requires USER or ADMIN token
-// GET    /orders/                   requires ADMIN token  (paginated)
-// GET    /orders/my-orders          requires USER token
-// GET    /orders/customer/:id       requires ADMIN token
-// GET    /orders/count              requires ADMIN token
-// GET    /orders/count/:customerId  requires ADMIN token
-// GET    /orders/my-orders/count    requires USER token
-// PATCH  /orders/:id                requires ADMIN token
-// DELETE /orders/:id                requires ADMIN token
-// ─────────────────────────────────────────────────────────────────────────────
-
 import { IProduct } from './product.types';
 import { IUser }    from './user.types';
 
 export type OrderStatus   = 'PENDING' | 'PROCESSING' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED';
 export type PaymentMethod = 'CASH' | 'CARD' | 'ONLINE';
 
-/** Single line item inside an order */
 export interface OrderItem {
   _id: string;
-  product: IProduct | string;   // populated on GET
+  product: IProduct | string;
   productTitle: string;
   productBrand: string;
   selectedSize: string;
@@ -31,10 +16,9 @@ export interface OrderItem {
   status: OrderStatus;
 }
 
-/** Full order document returned by backend */
 export interface IOrder {
   _id: string;
-  customer: IUser | string;   // populated on GET /orders/
+  customer: IUser | string;
   items: OrderItem[];
   totalAmount: number;
   paymentMethod: PaymentMethod;
@@ -47,12 +31,10 @@ export interface IOrder {
   updatedAt: string;
 }
 
-/** POST /orders/ body */
 export interface CreateOrderPayload {
-  /** Optional — if logged-in user is ADMIN placing on behalf of a customer */
   customer?: string;
   orderItems: {
-    productId: string;       // product ObjectId
+    productId: string;
     quantity: number;
     selectedSize?: string;
   }[];
@@ -63,17 +45,13 @@ export interface CreateOrderPayload {
   customerPhone?: string;
 }
 
-/** PATCH /orders/:id — e.g. update status */
 export interface UpdateOrderPayload {
   status?: OrderStatus;
   shippingAddress?: string;
 }
 
-/** Query params for GET /orders/ */
 export interface OrderQueryParams {
-  /** Search by productTitle inside items */
   search?: string;
-  /** MongoDB sort, default is "-createdAt" */
   sort?: string;
   page?: number;
   limit?: number;

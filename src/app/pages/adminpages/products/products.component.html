@@ -107,6 +107,28 @@
       <span class="field-error" *ngIf="colorError">{{ colorError }}</span>
     </label>
 
+    <!-- Image URLs Section -->
+    <div class="span-2 images-section">
+      <div class="images-header">
+        <label>Image URLs</label>
+        <button class="ghost-button add-image-btn" type="button" (click)="addImageUrl()">+ Add Image URL</button>
+      </div>
+      <div class="image-url-list">
+        <div class="image-url-row" *ngFor="let url of newProduct.images; let i = index; trackBy: trackByIndex">
+          <input
+            type="url"
+            [name]="'image_' + i"
+            [(ngModel)]="newProduct.images[i]"
+            placeholder="https://example.com/image.jpg"
+            class="image-url-input"
+          />
+          <button class="remove-image-btn" type="button" (click)="removeImageUrl(i)" title="Remove image URL">✕</button>
+        </div>
+      </div>
+      <span class="field-help">Add one or more image URLs for this product.</span>
+      <span class="field-error" *ngIf="imageError">{{ imageError }}</span>
+    </div>
+
     <label class="span-2">
       Variants (optional JSON)
       <textarea
