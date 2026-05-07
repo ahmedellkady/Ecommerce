@@ -1,6 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { IProduct } from '../../../core/models/product.types';
 import { ICategory } from '../../../core/models/category.types';
+import { AuthService } from '../../../core/services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-product-card',
@@ -10,7 +12,8 @@ import { ICategory } from '../../../core/models/category.types';
 })
 export class ProductCardComponent {
   @Input({required: true}) product!: IProduct;
- 
+  auth = inject(AuthService);
+  router = inject(Router);
   get stars(): boolean[] {
     return Array.from({ length: 5 }, (_, i) => i < Math.round(this.product.rating));
   }
@@ -25,6 +28,10 @@ export class ProductCardComponent {
   }
 
   addToCart() {
+    if (!this.auth.isLoggedIn()) {
+      this.router.navigate(['/login']);
+      return;
+    }
     const key = 'cart';
     const productId = this.product._id;
     if (!productId) return;
