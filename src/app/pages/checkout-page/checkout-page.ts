@@ -8,6 +8,7 @@ import { IProduct } from '../../core/models/product.types';
 import { firstValueFrom } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { PaymentService } from '../../core/services/payment.service';
+import { ToastrService } from 'ngx-toastr';
 
 interface CartItem {
   productId: string;
@@ -33,7 +34,7 @@ export class CheckoutPage implements OnInit {
   private paymentService = inject(PaymentService);
   private fb = inject(FormBuilder);
   private router = inject(Router);
-
+  private toast = inject(ToastrService);
   checkoutItems = signal<CheckoutItem[]>([]);
   subtotal = signal(0);
   tax = signal(0.1);
@@ -131,11 +132,11 @@ export class CheckoutPage implements OnInit {
 
       await firstValueFrom(this.orderService.create(token, payload));
       localStorage.removeItem('cart');
-      alert('Order placed successfully!');
+      this.toast.success('Order placed successfully!');
       this.router.navigate(['/']);
     } catch (e) {
       console.error('Failed to place order', e);
-      alert('Error placing order');
+      this.toast.error('Error placing order');
     } finally {
       this.loading.set(false);
     }

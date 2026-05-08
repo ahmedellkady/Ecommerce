@@ -3,6 +3,7 @@ import { IProduct } from '../../core/models/product.types';
 import { ICategory } from '../../core/models/category.types';
 import { AuthService } from '../../core/services/auth.service';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 type CartItem = { productId: string; count: number };
 
@@ -16,6 +17,7 @@ export class ProductCardComponent {
   @Input({required: true}) product!: IProduct;
   auth = inject(AuthService);
   router = inject(Router);
+  toast = inject(ToastrService);
 
   get stars(): boolean[] {
     return Array.from({ length: 5 }, (_, i) => i < Math.round(this.product.rating));
@@ -54,7 +56,9 @@ export class ProductCardComponent {
     const existing = cart.find((i) => i?.productId === productId);
     if (existing) existing.count = (existing.count ?? 0) + 1;
     else cart.push({ productId, count: 1 });
-    this.writeCart(cart);
+
+    const nextQty = cart.find((i) => i?.productId === productId)?.count ?? 1;
+    this.writeCart(cart, `${this.product.title} — Qty: ${nextQty}`);
   }
 
   increaseQty() {
@@ -75,11 +79,11 @@ export class ProductCardComponent {
 
     existing.count = (existing.count ?? 0) - 1;
     if (existing.count <= 0) {
-      this.writeCart(cart.filter((i) => i?.productId !== productId));
+      this.writeCart(cart.filter((i) => i?.productId !== productId), `${this.product.title} removed from cart`);
       return;
     }
 
-    this.writeCart(cart);
+    this.writeCart(cart, `${this.product.title} — Qty: ${existing.count}`);
   }
 
   removeFromCart() {
@@ -91,7 +95,7 @@ export class ProductCardComponent {
     if (!productId) return;
 
     const cart = this.readCart().filter((i) => i?.productId !== productId);
-    this.writeCart(cart);
+    this.writeCart(cart, `${this.product.title} removed from cart`);
   }
 
   private readCart(): CartItem[] {
@@ -109,7 +113,11 @@ export class ProductCardComponent {
     }
   }
 
-  private writeCart(cart: CartItem[]) {
+  private writeCart(cart: CartItem[], toastMessage?: string) {
     localStorage.setItem("cart", JSON.stringify(cart));
+
+    window.dispatchEvent(new CustomEvent('cart:changed', { detail: { cart } }));
+
+    if (toastMessage) this.toast.success(toastMessage);
   }
 }

@@ -18,7 +18,7 @@ export class Home implements OnInit {
   loading = signal<boolean>(true);
 
   ngOnInit() {
-    this.productService.getAll({ page: 1, limit: 8, sort: '-createdAt' }).subscribe({
+    this.productService.getAll({ page: 1, limit: 10, sort: '-createdAt' }).subscribe({
       next: (res) => {
         this.products = res.data;
         console.log(this.products);
