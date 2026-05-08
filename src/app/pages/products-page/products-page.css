@@ -34,6 +34,34 @@ h2 {
   color: #888;
 }
 
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.page-btn {
+  border: 1px solid #072763;
+  background: #072763;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.page-btn.active {
+  background: #fff;
+  color: #072763;
+}
+
+.page-btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 @media (max-width: 768px) {
   .section-p1 { padding: 40px 20px; }
 }

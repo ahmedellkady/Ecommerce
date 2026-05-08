@@ -6,13 +6,41 @@
       <i class="fa-solid fa-spinner fa-spin"></i>
       <span>Loading products…</span>
     </div>
-  } @else if (products.length === 0) {
+  } @else if (products().length === 0) {
     <p class="empty">No products found.</p>
   } @else {
     <div class="pro-container">
-      @for (product of products; track product._id) {
+      @for (product of products(); track product._id) {
         <app-product-card [product]="product" />
       }
+    </div>
+
+    <div class="pagination">
+      <button
+        class="page-btn"
+        (click)="goToPage(currentPage() - 1)"
+        [disabled]="currentPage() <= 1"
+      >
+        Prev
+      </button>
+
+      @for (page of pagesArray(); track page) {
+        <button
+          class="page-btn"
+          [class.active]="page === currentPage()"
+          (click)="goToPage(page)"
+        >
+          {{ page }}
+        </button>
+      }
+
+      <button
+        class="page-btn"
+        (click)="goToPage(currentPage() + 1)"
+        [disabled]="currentPage() >= totalPages()"
+      >
+        Next
+      </button>
     </div>
   }
 </section>

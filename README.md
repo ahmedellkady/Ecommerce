@@ -1,3 +1,12 @@
+# ECommerce
+## Project Video
+https://drive.google.com/file/d/1Q7tPGrHqylyH6ieSCTxAcFhifHilgrfk/view?usp=sharing
+
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+
+## Development server
+
+To start a local development server, run:
 # Prime Menswear E-Commerce
 
 Angular storefront and admin dashboard for browsing menswear products, managing authentication, placing orders, and administering products, users, and orders.
