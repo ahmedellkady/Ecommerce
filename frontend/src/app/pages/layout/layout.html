@@ -1,0 +1,42 @@
+<section id="header">
+  <a routerLink="/" class="logo-container">
+    <h4 class="logo">Prime Menswear<i class="fa-solid fa-shirt"></i></h4>
+  </a>
+
+  <ul id="navbar" [class.active]="navOpen">
+    <a href="#" id="close" (click)="toggleNav($event)"><i class="fa-solid fa-square-xmark"></i></a>
+    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeNav()">Home</a></li>
+    <li><a routerLink="/products" routerLinkActive="active" (click)="closeNav()">Shop</a></li>
+    <li><b><a routerLink="/sales" routerLinkActive="active" class="sale" (click)="closeNav()">Sale</a></b></li>
+    <li>
+      <a routerLink="/profile" aria-label="Profile" (click)="closeNav()">
+        <i class="fa-solid fa-user"></i>
+      </a>
+    </li>
+    @if(!isLoggedIn) {
+      <li>
+        <a routerLink="/login" aria-label="Login" (click)="closeNav()">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          Login
+        </a>
+      </li>
+    }
+    @if(isLoggedIn) {
+      <li>
+        <a href="#" aria-label="Logout" (click)="logout($event)">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </a>
+      </li>
+    }
+    <li><a routerLink="/cart" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i></a></li>
+  </ul>
+
+  <div id="mobile">
+   
+    <i id="bar" class="fa-solid fa-bars" (click)="toggleNav($event)"></i>
+  </div>
+</section>
+
+<router-outlet></router-outlet>
+
+<app-footer />

@@ -1,0 +1,156 @@
+<section class="auth-page">
+    <div class="container">
+        <input type="checkbox" id="flip">
+
+        <div class="cover">
+            <div class="front">
+                <img src="assets/img/auth-front.jpg" alt="">
+                <div class="text">
+                    <span class="text-1">Super value deals On all products</span>
+                    <span class="text-2">new adventure</span>
+                </div>
+            </div>
+
+            <div class="back">
+                <img src="/assets/img/auth-front.jpg" alt="">
+                <div class="text">
+                    <span class="text-1">Welcome back</span>
+                    <span class="text-2">Continue your journey</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="forms">
+            <div class="form-content">
+
+                <!-- Login Form -->
+                <div class="login-form">
+                    <div class="title">Login</div>
+
+                    <form [formGroup]="loginForm" (ngSubmit)="onLogin()" novalidate>
+                        <div class="input-boxes">
+
+                            <div class="input-box">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email" formControlName="email" placeholder="Enter your email">
+                            </div>
+
+                            @if (loginEmail?.invalid && (loginEmail?.touched || loginSubmitted)) {
+                            <p class="error-message">
+                                @if (loginEmail?.errors?.['required']) {
+                                Email is required.
+                                }
+                                @if (loginEmail?.errors?.['email']) {
+                                Please enter a valid email.
+                                }
+                            </p>
+                            }
+
+                            <div class="input-box">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" formControlName="password" placeholder="Enter your password">
+                            </div>
+
+                            @if (loginPassword?.invalid && (loginPassword?.touched || loginSubmitted)) {
+                            <p class="error-message">
+                                @if (loginPassword?.errors?.['required']) {
+                                Password is required.
+                                }
+                                @if (loginPassword?.errors?.['minlength']) {
+                                Password must be at least 8 characters.
+                                }
+                            </p>
+                            }
+
+                            <!-- @if (loginError) {
+                            <p class="error-message">{{ loginError }}</p>
+                            } -->
+
+                            <div class="button input-box">
+                                <input type="submit" value="Login">
+                            </div>
+
+                            <div class="text sign-up-text">
+                                Don’t have an account?
+                                <label for="flip">Signup now</label>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Register Form -->
+                <div class="signup-form">
+                    <div class="title">Signup</div>
+
+                    <!-- @if (registerMessage) {
+                    <p class="error-message" [class.success-message]="registerSuccess">
+                        {{ registerMessage }}
+                    </p>
+                    } -->
+
+                    <form [formGroup]="registerForm" (ngSubmit)="onRegister()" novalidate>
+                        <div class="input-boxes">
+
+                            <div class="input-box">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" formControlName="username" placeholder="Enter your username">
+                            </div>
+
+                            @if (registerUsername?.invalid && (registerUsername?.touched || registerSubmitted)) {
+                            <p class="error-message">Username must be at least 3 characters.</p>
+                            }
+
+                            <div class="input-box">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" formControlName="name" placeholder="Enter your name">
+                            </div>
+
+                            @if (registerName?.invalid && (registerName?.touched || registerSubmitted)) {
+                            <p class="error-message">Name must be at least 3 characters.</p>
+                            }
+
+                            <div class="input-box">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email" formControlName="email" placeholder="Enter your email">
+                            </div>
+
+                            @if (registerEmail?.invalid && (registerEmail?.touched || registerSubmitted)) {
+                            <p class="error-message">Please enter a valid email.</p>
+                            }
+
+                            <div class="input-box">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="tel" formControlName="phone" placeholder="Enter your phone number">
+                            </div>
+
+                            @if (registerPhone?.invalid && (registerPhone?.touched || registerSubmitted)) {
+                            <p class="error-message">Phone number must be 11 digits.</p>
+                            }
+
+                            <div class="input-box">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" formControlName="password" placeholder="Enter your password">
+                            </div>
+
+                            @if (registerPassword?.invalid && (registerPassword?.touched || registerSubmitted)) {
+                            <p class="error-message">Password must be at least 8 characters.</p>
+                            }
+
+                            <div class="button input-box">
+                                <input type="submit" value="Submit">
+                            </div>
+
+                            <div class="text sign-up-text">
+                                Already have an account?
+                                <label for="flip">Login now</label>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

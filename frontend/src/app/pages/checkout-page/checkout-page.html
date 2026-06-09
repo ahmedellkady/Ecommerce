@@ -1,0 +1,82 @@
+<form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
+  <div class="con">
+    <div class="product-card">
+      <div id="title">Shipping</div>
+
+      <div id="cc">
+        <div id="checkout-div" class="forms">
+          <div class="form-content">
+            <div class="login-form">
+              <div class="input-boxes">
+                <div class="input-box">
+                  <i class="fa-solid fa-user"></i>
+                  <input type="text" id="username" formControlName="customerName" placeholder="Enter Your Name" required>
+                </div>
+                <div class="input-box">
+                  <i class="fas fa-envelope"></i>
+                  <input type="email" id="email" formControlName="customerEmail" placeholder="Enter Your Email" required>
+                </div>
+                <div class="input-box">
+                  <i class="fa-solid fa-phone"></i>
+                  <input type="text" id="phone" formControlName="customerPhone" placeholder="Enter Your Phone Number" required>
+                </div>
+                <div class="input-box">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <input type="text" id="address" formControlName="address" placeholder="Enter Your Address" required>
+                </div>
+                <div class="input-box">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <input type="text" id="additionalInformation" formControlName="additionalInfo" placeholder="Enter Additional information">
+                </div>
+                <div id="ts" class="input-box">
+                  <input type="radio" formControlName="paymentMethod" value="CASH" id="cash_radio" style="cursor: pointer;">
+                  <label for="cash_radio" id="cash">Cash</label><br>
+                  <input type="radio" formControlName="paymentMethod" value="CARD" id="visa_radio" style="cursor: pointer;">
+                  <label for="visa_radio" id="visa">Card</label><br>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nn">
+          @if (loading()) {
+            <p style="padding: 15px;">Loading cart...</p>
+          } @else if (checkoutItems().length === 0) {
+            <p style="padding: 15px;">Your cart is empty.</p>
+          } @else {
+            @for (item of checkoutItems(); track item.product._id) {
+              <div class="proo">
+                <img [src]="getImageUrl(item.product)" alt="Product" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+                <div class="dess">
+                  <h5>{{ item.product.title }}</h5>
+                  <span>Qty: {{ item.quantity }}</span>
+                  <h4>${{ item.product.price * item.quantity }}</h4>
+                </div>
+              </div>
+            }
+          }
+        </div>
+      </div>
+
+      <div id="title" style="margin-top: 30px;">Order summary</div>
+      <div id="total">
+        <p id="bb"><b>Subtotal amount</b></p>
+        <p id="subtotal-checkout"><b>${{ subtotal() | number:'1.2-2' }}</b></p>
+      </div>
+      <div id="total">
+        <p id="bb"><b>Taxes</b></p>
+        <p id="tax-checkout"><b>$ 0.10</b></p>
+      </div>
+      <div id="total">
+        <p id="bb"><b>Total amount</b></p>
+        <p id="total-checkout"><b>${{ total() | number:'1.2-2' }}</b></p>
+      </div>
+      
+      <div class="button">
+        <div class="button-layer"></div>
+        <button type="submit" id="placeOrderButton" [disabled]="loading() || checkoutItems().length === 0">Place Order</button>
+      </div>
+    </div>
+  </div>
+</form>

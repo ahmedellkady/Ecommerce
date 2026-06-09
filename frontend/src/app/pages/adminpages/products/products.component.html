@@ -1,0 +1,189 @@
+<section class="page-header">
+  <div>
+    <h1>All Products</h1>
+    <p>Manage inventory, pricing, and ratings.</p>
+  </div>
+  <button class="primary-button" type="button" (click)="openForm()">Add Product</button>
+</section>
+
+<article class="admin-card" id="add-product-form" *ngIf="showForm">
+  <div class="admin-card-header">
+    <h3>Add Product</h3>
+    <span class="header-chip">Admin input</span>
+  </div>
+
+  <form class="form-grid" #productForm="ngForm" (ngSubmit)="addProduct(productForm)">
+    <label>
+      Title
+      <input
+        type="text"
+        name="title"
+        [(ngModel)]="newProduct.title"
+        required
+        #title="ngModel"
+        placeholder="Classic Polo Shirt"
+      />
+      <span class="field-error" *ngIf="title.invalid && title.touched">Title is required.</span>
+    </label>
+
+    <label>
+      Brand
+      <input
+        type="text"
+        name="brand"
+        [(ngModel)]="newProduct.brand"
+        required
+        #brand="ngModel"
+        placeholder="American Eagle"
+      />
+      <span class="field-error" *ngIf="brand.invalid && brand.touched">Brand is required.</span>
+    </label>
+
+    <label class="span-2">
+      Description
+      <textarea
+        name="description"
+        [(ngModel)]="newProduct.description"
+        required
+        #description="ngModel"
+        rows="3"
+        placeholder="A comfortable cotton shirt"
+      ></textarea>
+      <span class="field-error" *ngIf="description.invalid && description.touched">
+        Description is required.
+      </span>
+    </label>
+
+    <label>
+      Price
+      <input
+        type="number"
+        name="price"
+        [(ngModel)]="newProduct.price"
+        required
+        min="0"
+        step="0.01"
+        #price="ngModel"
+        placeholder="99"
+      />
+      <span class="field-error" *ngIf="price.invalid && price.touched">Price is required.</span>
+    </label>
+
+    <label>
+      Category (ObjectId)
+      <input
+        type="text"
+        name="category"
+        [(ngModel)]="newProduct.category"
+        required
+        #category="ngModel"
+        placeholder="69e0c41bfeb1541ec4514db0"
+      />
+      <span class="field-error" *ngIf="category.invalid && category.touched">
+        Category is required.
+      </span>
+    </label>
+
+    <label>
+      Stock (optional)
+      <input
+        type="number"
+        name="stock"
+        [(ngModel)]="newProduct.stock"
+        min="0"
+        placeholder="120"
+      />
+    </label>
+
+    <label>
+      Color ObjectId (optional)
+      <input
+        type="text"
+        name="color"
+        [(ngModel)]="newProduct.color"
+        placeholder="69e0c41bfeb1541ec4514db0"
+      />
+      <span class="field-help">Leave empty if you do not have a color id.</span>
+      <span class="field-error" *ngIf="colorError">{{ colorError }}</span>
+    </label>
+
+    <!-- Image URLs Section -->
+    <div class="span-2 images-section">
+      <div class="images-header">
+        <label>Image URLs</label>
+        <button class="ghost-button add-image-btn" type="button" (click)="addImageUrl()">+ Add Image URL</button>
+      </div>
+      <div class="image-url-list">
+        <div class="image-url-row" *ngFor="let url of newProduct.images; let i = index; trackBy: trackByIndex">
+          <input
+            type="url"
+            [name]="'image_' + i"
+            [(ngModel)]="newProduct.images[i]"
+            placeholder="https://example.com/image.jpg"
+            class="image-url-input"
+          />
+          <button class="remove-image-btn" type="button" (click)="removeImageUrl(i)" title="Remove image URL">✕</button>
+        </div>
+      </div>
+      <span class="field-help">Add one or more image URLs for this product.</span>
+      <span class="field-error" *ngIf="imageError">{{ imageError }}</span>
+    </div>
+
+    <label class="span-2">
+      Variants (optional JSON)
+      <textarea
+        name="variants"
+        [(ngModel)]="newProduct.variants"
+        rows="3"
+        placeholder='[{"size":"S","stock":10},{"size":"M","stock":20}]'
+      ></textarea>
+      <span class="field-help">
+        Use a JSON array of {{ '{' }}"size","stock"{{ '}' }} objects.
+      </span>
+      <span class="field-error" *ngIf="variantError">{{ variantError }}</span>
+    </label>
+
+    <label class="toggle">
+      <input type="checkbox" name="isActive" [(ngModel)]="newProduct.isActive" />
+      <span>Active</span>
+    </label>
+
+    <div class="form-actions">
+      <button class="primary-button" type="submit">Save Product</button>
+      <button class="ghost-button" type="button" (click)="resetForm(productForm)">Reset</button>
+      <button class="ghost-button" type="button" (click)="closeForm()">Close</button>
+    </div>
+    <span class="field-error" *ngIf="formError">{{ formError }}</span>
+  </form>
+</article>
+
+<article class="admin-card">
+  <div class="admin-card-header">
+    <h3>Products</h3>
+    <span class="header-chip">Inventory snapshot</span>
+  </div>
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Product ID</th>
+          <th>Title</th>
+          <th>Brand</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Rating</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of (products$ | async); trackBy: trackById">
+          <td>{{ product._id }}</td>
+          <td>{{ product.title }}</td>
+          <td>{{ product.brand }}</td>
+          <td>{{ product.price | currency }}</td>
+          <td>{{ product.stock }}</td>
+          <td>{{ product.rating }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</article>

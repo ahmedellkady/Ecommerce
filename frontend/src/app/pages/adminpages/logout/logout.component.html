@@ -1,0 +1,17 @@
+<section class="logout-card admin-card">
+  <div class="logout-icon">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+      <path d="M10 17l5-5-5-5"></path>
+      <path d="M15 12H3"></path>
+    </svg>
+  </div>
+  <div class="logout-content">
+    <h1>Ready to sign out?</h1>
+    <p>You will be redirected to the login page after signing out.</p>
+    <div class="logout-actions">
+      <button class="primary-button" type="button" (click)="onLogout()">Logout</button>
+      <a class="ghost-button" routerLink="/admin">Back to Dashboard</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,140 @@
+:host {
+  display: block;
+}
+
+.auth-page {
+  min-height: calc(100vh - 100px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: white;
+  padding: 40px 30px;
+}
+
+.product-card {
+  position: relative;
+  width: 100%;
+  border-radius: 25px;
+  padding: 30px;
+  background: #fff;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+#title {
+  position: relative;
+  font-size: 24px;
+  font-weight: 600;
+  color: #072763;
+  margin-bottom: 20px;
+}
+#title:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  height: 3px;
+  width: 30px;
+  background: #072763;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  background: #f9f9f9;
+  border-radius: 10px;
+  border-left: 4px solid #072763;
+  transition: all 0.3s ease;
+}
+.info-row:hover {
+  background: #f0f4ff;
+}
+
+.info-row i {
+  font-size: 24px;
+  color: #072763;
+  margin-right: 20px;
+  width: 30px;
+  text-align: center;
+}
+
+.info-row .label {
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+}
+
+.info-row .value {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  margin: 0;
+}
+
+.nn {
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.proo {
+  padding: 20px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: #fafafa;
+  transition: all 0.3s ease;
+}
+.proo:hover {
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  border-color: #ddd;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+.status-badge.pending { background: #f39c12; }
+.status-badge.processing { background: #3498db; }
+.status-badge.shipped { background: #9b59b6; }
+.status-badge.delivered { background: #2ecc71; }
+.status-badge.cancelled { background: #e74c3c; }
+
+.button {
+  position: relative;
+  height: 45px;
+  width: 100%;
+  border-radius: 25px;
+  overflow: hidden;
+}
+.button .button-layer {
+  position: absolute;
+  height: 100%;
+  width: 300%;
+  left: -100%;
+  background-image: linear-gradient(135deg, #088178, #072763, #088178, #072763);
+  transition: all 0.4s ease;
+  border-radius: 25px;
+}
+.button:hover .button-layer {
+  left: 0;
+}
+.button button {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background: none;
+  outline: none;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}

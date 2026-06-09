@@ -1,0 +1,197 @@
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(255, 255, 255);
+  padding: 30px;
+  width: 100%;
+}
+
+.con {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.product-card {
+  position: relative;
+  max-width: 778px;
+  width: 100%;
+  border-radius: 25px;
+  padding: 20px 30px 30px 30px;
+  background: #fff;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  z-index: 3;
+  overflow: hidden;
+}
+
+#title {
+  position: relative;
+  font-size: 24px;
+  font-weight: 500;
+  color: #333;
+}
+#title:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 25px;
+  background: #072763;
+}
+.form-content .input-box input {
+  height: 100%;
+  outline: none;
+  border: none;
+  padding: 0 52px;
+  font-size: 16px;
+  font-weight: 500;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  width: 100%;
+  background: transparent;
+}
+.form-content .input-box input:focus,
+.form-content .input-box input:valid {
+  border-color: #072763;
+}
+
+.form-content .input-box {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  width: 100%;
+  margin: 10px 0;
+  position: relative;
+}
+.form-content .input-box i {
+  position: absolute;
+  color: #072763;
+  font-size: 20px;
+  padding: 16px;
+}
+
+#total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 8px;
+  background-color: #f0f0f0;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+  padding-left: 5px;
+  padding-right: 5px;
+  margin-top: 20px;
+}
+#bb {
+  font-size: 20px;
+  color: #000000;
+  margin: 10px 0 10px 0;
+}
+
+#checkout-div {
+  max-width: 300px;
+  width: 100%;
+}
+#cc {
+  display: flex;
+  margin-top: 20px;
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  #cc {
+    flex-wrap: wrap;
+  }
+}
+
+.nn .proo {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid #000000;
+  border-radius: 9px;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.05);
+  margin-bottom: 15px;
+  transition: 0.33s ease;
+  background: #fff;
+  gap: 15px;
+}
+.nn .proo .dess {
+  text-align: start;
+}
+.nn .proo .dess span {
+  color: #606063;
+  font-size: 12px;
+  display: block;
+}
+.nn .proo .dess h5 {
+  padding-top: 7px;
+  color: #1a1a1a;
+  font-size: 14px;
+  margin: 0;
+}
+.nn .proo .dess h4 {
+  padding-top: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #072763;
+  margin: 0;
+}
+.nn {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 367px;
+  padding: 5px;
+}
+
+#visa,
+#cash {
+  font-size: 22px;
+  margin-right: 15px;
+  cursor: pointer;
+}
+#ts {
+  justify-content: flex-start;
+  gap: 10px;
+  padding-left: 45px;
+  border: none;
+}
+
+.button {
+  position: relative;
+  height: 50px;
+  width: 100%;
+  border-radius: 25px;
+  margin-top: 30px;
+  overflow: hidden;
+}
+.button .button-layer {
+  position: absolute;
+  height: 100%;
+  width: 300%;
+  left: -100%;
+  background-image: linear-gradient(135deg, #088178, #072763, #088178, #072763);
+  transition: all 0.4s ease;
+  border-radius: 25px;
+}
+.button:hover .button-layer {
+  left: 0;
+}
+.button button {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background: none;
+  outline: none;
+  border: none;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #fff;
+  cursor: pointer;
+}
+.button button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

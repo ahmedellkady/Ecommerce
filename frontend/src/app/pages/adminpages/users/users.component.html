@@ -1,0 +1,67 @@
+<section class="page-header">
+  <div>
+    <h1>All Users</h1>
+    <p>Review customers and manage access roles.</p>
+  </div>
+  
+</section>
+
+<article class="admin-card">
+  <div class="admin-card-header">
+    <h3>Users</h3>
+  </div>
+  <div class="inline-status" *ngIf="actionMessage || actionError">
+    <span class="status success" *ngIf="actionMessage">{{ actionMessage }}</span>
+    <span class="status error" *ngIf="actionError">{{ actionError }}</span>
+  </div>
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone No</th>
+          <th>Role</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="isLoading">
+          <td colspan="6" class="empty-row">Loading users...</td>
+        </tr>
+        <ng-container *ngIf="users$ | async as users">
+          <tr *ngIf="!isLoading && users.length === 0">
+            <td colspan="6" class="empty-row">No users found.</td>
+          </tr>
+          <tr *ngFor="let user of users; trackBy: trackById">
+            <td>{{ user._id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.phone }}</td>
+            <td>
+              <span class="role-pill" [ngClass]="user.role === 'ADMIN' ? 'role-admin' : 'role-user'">
+                {{ user.role }}
+              </span>
+            </td>
+            <td class="actions">
+              <button
+                class="icon-button danger"
+                type="button"
+                aria-label="Remove user"
+                (click)="removeUser(user)"
+                [disabled]="deleteInProgressId === user._id"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 6h18"></path>
+                  <path d="M8 6V4h8v2"></path>
+                  <path d="M6 6l1 14h10l1-14"></path>
+                </svg>
+              </button>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</article>

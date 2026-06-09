@@ -1,0 +1,31 @@
+.status-editor {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: rgba(12, 66, 97, 0.06);
+  border: 1px solid rgba(12, 66, 97, 0.12);
+}
+
+.status-label {
+  font-weight: 600;
+}
+
+.order-id {
+  color: var(--ink-600);
+}
+
+select {
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(12, 66, 97, 0.2);
+  background: #ffffff;
+  font-family: inherit;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
